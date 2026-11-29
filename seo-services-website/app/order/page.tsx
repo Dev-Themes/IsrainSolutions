@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { guestPostPackages } from "@/content/pricing";
-import { BriefForm } from "@/components/forms/BriefForm";
+import { ServiceOrderForm } from "@/components/forms/ServiceOrderForm";
 import { buildMetadata } from "@/lib/seo";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 
@@ -77,15 +77,14 @@ export default function OrderPage() {
           ))}
         </div>
 
-        {/* Brief Form Box */}
-        <div id="brief-form" className="max-w-2xl mx-auto w-full p-6 sm:p-8 rounded-2xl bg-[#06163b]/85 border-2 border-sky-400/50 shadow-2xl space-y-6">
-          <div>
-            <h2 className="text-xl font-bold text-white">Submit your order brief</h2>
-            <p className="text-xs text-sky-300/80">
-              Takes 3 minutes. Full refund guarantee within 12 to 24 hours of target date.
-            </p>
-          </div>
-          <BriefForm />
+        {/* Designated Brief Form Box */}
+        <div id="brief-form" className="max-w-3xl mx-auto w-full">
+          <ServiceOrderForm
+            serviceSlug="niche-guest-posts"
+            serviceName="Niche Guest Posts"
+            startingPrice={100}
+            deliveryTime="5–10 business days"
+          />
         </div>
       </div>
     </div>

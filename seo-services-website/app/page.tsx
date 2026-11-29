@@ -1,12 +1,9 @@
 import React from "react";
 import { buildMetadata } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
-import { PublisherMarquee } from "@/components/sections/PublisherMarquee";
-import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { ServiceTabs } from "@/components/sections/ServiceTabs";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { PricingSection } from "@/components/sections/PricingSection";
-import { AiSearchSection } from "@/components/sections/AiSearchSection";
 import { ContactBriefSection } from "@/components/sections/ContactBriefSection";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { ReadyToGrowCta } from "@/components/sections/ReadyToGrowCta";
@@ -33,9 +30,9 @@ const homeFaqs = [
       "Generative AI engines (ChatGPT, Perplexity, Gemini, Google AI Overviews) synthesize answers by indexing and citing credible, high-authority web publications. Having contextual brand mentions and editorial links across reputable industry sites provides the entity proof AI engines require to select your brand as a source.",
   },
   {
-    question: "What happens if you miss the agreed delivery date?",
+    question: "How do you deliver and report live placements?",
     answer:
-      "We offer a 100% money-back refund guarantee. If an order cannot be finalized within 12 to 24 hours of the agreed delivery date, you receive a full refund promptly without lengthy disputes.",
+      "Every completed order comes with a detailed live spreadsheet report including direct live article URLs, domain authority metrics, target anchor text verification, and indexing confirmation.",
   },
   {
     question: "Can I choose my target keywords and anchor text?",
@@ -59,39 +56,30 @@ export const metadata = buildMetadata({
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full bg-[#00081d]">
-      {/* 1. Hero Section (Israin Solutions agency style with live terminal) */}
+      {/* 1. Hero Section (Minimalist agency style with live placement flow) */}
       <Hero />
 
-      {/* 2. Authority Platforms & Publishers Marquee */}
-      <PublisherMarquee />
+      {/* 2. Interactive Services Tabs (Reference website layout) */}
+      <ServiceTabs />
 
-      {/* 3. Our Capabilities: 6-Card High-Impact Solutions Grid */}
-      <CapabilitiesSection />
-
-      {/* 4. Why Choose Us: Built on trust. Driven by expertise. */}
+      {/* 3. Why Choose Us: Built on trust. Driven by expertise. */}
       <WhyChooseUs />
 
-      {/* 5. How It Works: Interactive 4-Stage Workflow */}
-      <HowItWorks />
-
-      {/* 6. Curated Guest Post Packages (Pricing) */}
+      {/* 4. Curated Guest Post Packages (Pricing) */}
       <PricingSection />
 
-      {/* 7. AI Search: AEO & GEO (Modern Algorithm Alignment) */}
-      <AiSearchSection />
-
-      {/* 8. Frequently Asked Questions Accordion (Parent site layout) */}
+      {/* 5. Frequently Asked Questions Accordion (Reference layout) */}
       <FaqAccordion
         faqs={homeFaqs}
-        eyebrow="Have Questions?"
-        title="Have Questions? Our Link Building Specialists Got You Covered!"
-        subtitle="Common questions regarding editorial link building methods, turnaround times, anchor safety, and refund policies."
+        eyebrow="GOOD QUESTIONS"
+        title="Before we get started."
+        subtitle="A few helpful answers about working together and what to expect."
       />
 
-      {/* 9. Interactive Brief Submission */}
+      {/* 6. Interactive Brief Submission */}
       <ContactBriefSection />
 
-      {/* 10. Closing High-Impact Call to Action */}
+      {/* 7. Closing High-Impact Call to Action */}
       <ReadyToGrowCta />
     </div>
   );

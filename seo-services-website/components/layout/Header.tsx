@@ -7,90 +7,33 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface SubMenuItem {
-  label: string;
-  href: string;
-}
-
 interface NavServiceItem {
   label: string;
   href: string;
-  subItems?: SubMenuItem[];
 }
 
 const serviceMenuItems: NavServiceItem[] = [
-  {
-    label: "Guest Post & Niche Edit",
-    href: "/services/niche-guest-posts",
-    subItems: [
-      { label: "Niche guest posts", href: "/services/niche-guest-posts" },
-      { label: "General guest posts", href: "/services/general-guest-posts" },
-      { label: "Niche edits", href: "/services/niche-edits" },
-      { label: "Casino/iGaming guest posts", href: "/services/casino-igaming-guest-posts" },
-    ],
-  },
-  {
-    label: "Off-page SEO packages",
-    href: "/services/off-page-seo-packages",
-  },
-  {
-    label: "Niche blog comments",
-    href: "/services/niche-blog-comments",
-  },
-  {
-    label: "PBN links",
-    href: "/services/pbn-links",
-    subItems: [
-      { label: "High DR/DA PBN backlinks", href: "/pbn/high-dr-da-backlinks" },
-      { label: "Sidebar/Blogroll PBN backlinks", href: "/pbn/sidebar-blogroll-backlinks" },
-      { label: "iGaming/Casino PBN backlinks", href: "/pbn/casino-igaming-backlinks" },
-    ],
-  },
-  {
-    label: "Wikipedia links",
-    href: "/services/wikipedia-links",
-  },
-  {
-    label: "Press releases",
-    href: "/services/press-releases",
-  },
-  {
-    label: "SEO content writing",
-    href: "/services/seo-content-writing",
-  },
-  {
-    label: "All services",
-    href: "/services",
-  },
+  { label: "Guest Post Outreach", href: "/services/niche-guest-posts" },
+  { label: "Curated Niche Edits", href: "/services/niche-edits" },
+  { label: "Off-Page SEO Packages", href: "/services/off-page-seo-packages" },
+  { label: "Digital PR & Citations", href: "/services/press-releases" },
+  { label: "SEO Content Writing", href: "/services/seo-content-writing" },
 ];
 
 export const Header: React.FC = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [activeFlyout, setActiveFlyout] = useState<string | null>(null);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesOpen(false);
-    setActiveFlyout(null);
     setMobileServicesOpen(false);
   }, [pathname]);
 
-  const isServicesActive =
-    pathname.startsWith("/services") ||
-    pathname.startsWith("/pbn") ||
-    pathname === "/niche-guest-post" ||
-    pathname === "/general-guest-post" ||
-    pathname === "/niche-edit" ||
-    pathname === "/casino-guest-posts" ||
-    pathname === "/off-page-seo-backlinks-service" ||
-    pathname === "/niche-blog-comments" ||
-    pathname === "/wikipedia-links" ||
-    pathname === "/press-release" ||
-    pathname === "/seo-content-writing-services";
+  const isServicesActive = Boolean(pathname?.startsWith("/services"));
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#020817] border-b border-sky-500/20">
@@ -102,12 +45,12 @@ export const Header: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center flex-shrink-0"
           >
-            <div className="relative h-7 sm:h-8 w-34 sm:w-44">
+            <div className="relative h-[32px] sm:h-[37px] w-[138px] sm:w-[160px]">
               <Image
                 src="/brand/israin-wordmark-1024x244.webp"
                 alt="Israin Solutions"
                 fill
-                sizes="(max-width: 640px) 140px, 176px"
+                sizes="(max-width: 640px) 140px, 160px"
                 priority
                 className="object-contain object-left"
               />
@@ -130,10 +73,7 @@ export const Header: React.FC = () => {
             <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => {
-                setServicesOpen(false);
-                setActiveFlyout(null);
-              }}
+              onMouseLeave={() => setServicesOpen(false)}
             >
               <button
                 type="button"
@@ -153,82 +93,38 @@ export const Header: React.FC = () => {
                 />
               </button>
 
-              {/* Flyout Menu */}
+              {/* Clean Single-Level Dropdown */}
               <div
                 className={cn(
-                  "absolute top-full left-0 w-[240px] pt-2 transition-all duration-150 z-50",
+                  "absolute top-full left-0 w-[220px] pt-2 transition-all duration-150 z-50",
                   servicesOpen
                     ? "opacity-100 translate-y-0 pointer-events-auto"
                     : "opacity-0 -translate-y-1 pointer-events-none"
                 )}
               >
-                <div className="bg-[#030d26] border border-sky-400/35 rounded-xl py-1.5 shadow-2xl">
-                  {serviceMenuItems.map((item) => {
-                    const hasSub = !!item.subItems && item.subItems.length > 0;
-                    const isFlyoutOpen = activeFlyout === item.label;
-
-                    return (
-                      <div
-                        key={item.label}
-                        className="relative"
-                        onMouseEnter={() => {
-                          if (hasSub) setActiveFlyout(item.label);
-                          else setActiveFlyout(null);
-                        }}
-                      >
-                        {hasSub ? (
-                          <div
-                            className={cn(
-                              "flex items-center justify-between px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer select-none",
-                              isFlyoutOpen
-                                ? "text-sky-300 bg-sky-500/15"
-                                : "text-slate-200 hover:text-white hover:bg-sky-500/10"
-                            )}
-                          >
-                            <span>{item.label}</span>
-                            <ChevronRight className="w-3.5 h-3.5 text-sky-400" />
-                          </div>
-                        ) : (
-                          <Link
-                            href={item.href}
-                            className={cn(
-                              "block px-3.5 py-2 text-xs font-semibold transition-colors",
-                              pathname === item.href
-                                ? "text-[#1FA9E0] bg-sky-500/15"
-                                : "text-slate-200 hover:text-white hover:bg-sky-500/10"
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        )}
-
-                        {/* Nested Submenu */}
-                        {hasSub && isFlyoutOpen && (
-                          <div
-                            className="absolute left-[99%] -top-1.5 w-[230px] pl-1.5 z-50"
-                            onMouseEnter={() => setActiveFlyout(item.label)}
-                          >
-                            <div className="bg-[#030d26] border border-sky-400/35 rounded-xl py-1.5 shadow-2xl">
-                              {item.subItems?.map((sub) => (
-                                <Link
-                                  key={sub.href}
-                                  href={sub.href}
-                                  className={cn(
-                                    "block px-3.5 py-2 text-xs font-semibold transition-colors",
-                                    pathname === sub.href
-                                      ? "text-[#1FA9E0] bg-sky-500/15"
-                                      : "text-slate-200 hover:text-white hover:bg-sky-500/10"
-                                  )}
-                                >
-                                  {sub.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                <div className="bg-[#030d26] border border-sky-400/35 rounded-xl py-2 px-1.5 shadow-2xl space-y-0.5">
+                  {serviceMenuItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        "block px-3 py-2 rounded-lg text-xs font-semibold transition-colors",
+                        pathname === item.href
+                          ? "bg-sky-500/15 text-[#1FA9E0]"
+                          : "text-slate-200 hover:text-white hover:bg-sky-500/10"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <div className="pt-1.5 mt-1 border-t border-sky-500/20">
+                    <Link
+                      href="/services"
+                      className="block px-3 py-1.5 rounded-lg text-xs font-bold text-[#1FA9E0] hover:text-white hover:bg-sky-500/15 transition-all"
+                    >
+                      All Services →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -261,7 +157,7 @@ export const Header: React.FC = () => {
               href="/contact"
               className={cn(
                 "text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap",
-                pathname === "/contact" || pathname === "/contact-us"
+                pathname === "/contact"
                   ? "text-[#1FA9E0]"
                   : "text-white/90 hover:text-[#1FA9E0]"
               )}
@@ -349,83 +245,29 @@ export const Header: React.FC = () => {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <div className="pl-3 pt-2 pb-1 space-y-2.5 text-xs text-slate-300">
-                      <Link
-                        href="/services/niche-guest-posts"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Niche guest posts
-                      </Link>
-                      <Link
-                        href="/services/general-guest-posts"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        General guest posts
-                      </Link>
-                      <Link
-                        href="/services/niche-edits"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Niche edits
-                      </Link>
-                      <Link
-                        href="/services/casino-igaming-guest-posts"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Casino / iGaming guest posts
-                      </Link>
-                      <Link
-                        href="/services/off-page-seo-packages"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Off-page SEO packages
-                      </Link>
-                      <Link
-                        href="/services/niche-blog-comments"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Niche blog comments
-                      </Link>
-                      <Link
-                        href="/services/pbn-links"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Aged PBN links
-                      </Link>
-                      <Link
-                        href="/services/wikipedia-links"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Wikipedia links
-                      </Link>
-                      <Link
-                        href="/services/press-releases"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        Press releases
-                      </Link>
-                      <Link
-                        href="/services/seo-content-writing"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block hover:text-[#1FA9E0] transition-colors"
-                      >
-                        SEO content writing
-                      </Link>
+                    <div className="pl-3 pt-2 pb-2 space-y-2 text-xs text-slate-300">
+                      {serviceMenuItems.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={cn(
+                            "block py-1 transition-colors",
+                            pathname === item.href
+                              ? "text-[#1FA9E0] font-bold"
+                              : "hover:text-[#1FA9E0]"
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+
                       <Link
                         href="/services"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block pt-1 text-[#1FA9E0] font-semibold hover:underline"
+                        className="block pt-1.5 text-[#1FA9E0] font-bold hover:underline"
                       >
-                        View all services →
+                        View all services &amp; pricing →
                       </Link>
                     </div>
                   </div>
@@ -466,7 +308,7 @@ export const Header: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
                   "py-3 font-medium transition-colors",
-                  pathname === "/contact" || pathname === "/contact-us"
+                  pathname === "/contact"
                     ? "text-[#1FA9E0]"
                     : "text-white hover:text-[#1FA9E0]"
                 )}

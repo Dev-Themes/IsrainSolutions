@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           {/* Services Column */}
           <div>
             <h3 className="text-white text-xs font-bold uppercase tracking-widest mb-4 border-l-2 border-sky-400 pl-2.5">
-              SEO Services
+              Core SEO Services
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
@@ -36,15 +36,7 @@ export const Footer: React.FC = () => {
                   href="/services/niche-guest-posts"
                   className="hover:text-white transition-colors"
                 >
-                  Niche Guest Posts <span className="text-sky-400">(from $100)</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/general-guest-posts"
-                  className="hover:text-white transition-colors"
-                >
-                  General Guest Posts <span className="text-sky-400">(from $10)</span>
+                  Guest Post Outreach
                 </Link>
               </li>
               <li>
@@ -52,15 +44,7 @@ export const Footer: React.FC = () => {
                   href="/services/niche-edits"
                   className="hover:text-white transition-colors"
                 >
-                  Niche Edits & Curated Links <span className="text-sky-400">(from $50)</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/casino-igaming-guest-posts"
-                  className="hover:text-white transition-colors"
-                >
-                  Casino & iGaming Posts <span className="text-sky-400">(from $30)</span>
+                  Curated Niche Edits
                 </Link>
               </li>
               <li>
@@ -68,23 +52,7 @@ export const Footer: React.FC = () => {
                   href="/services/off-page-seo-packages"
                   className="hover:text-white transition-colors"
                 >
-                  Tier 1 & Tier 2 SEO Packages
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/niche-blog-comments"
-                  className="hover:text-white transition-colors"
-                >
-                  Niche Blog Comments
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/pbn-links"
-                  className="hover:text-white transition-colors"
-                >
-                  Aged PBN Backlinks
+                  Off-Page SEO Packages
                 </Link>
               </li>
               <li>
@@ -92,7 +60,23 @@ export const Footer: React.FC = () => {
                   href="/services/press-releases"
                   className="hover:text-white transition-colors"
                 >
-                  Press Release Distribution
+                  Digital PR &amp; Syndication
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/seo-content-writing"
+                  className="hover:text-white transition-colors"
+                >
+                  SEO Content Writing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services"
+                  className="text-sky-400 hover:underline font-semibold block pt-1"
+                >
+                  View All Services →
                 </Link>
               </li>
             </ul>
@@ -184,15 +168,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
             </ul>
-
-            <div className="mt-5 pt-4 border-t border-sky-500/20">
-              <span className="text-[11px] text-sky-200/70 block mb-1">
-                Founded & Directed by:
-              </span>
-              <span className="text-xs font-semibold text-white">
-                {siteConfig.founder.name} — Link Building Director
-              </span>
-            </div>
           </div>
         </div>
 

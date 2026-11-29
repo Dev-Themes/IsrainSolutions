@@ -1,13 +1,7 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Search } from "lucide-react";
-import { buildMetadata } from "@/lib/seo";
-
-export const metadata = buildMetadata({
-  title: "404 - Page Not Found",
-  description: "The requested link building page or resource could not be found.",
-  noIndex: true,
-});
 
 export default function NotFound() {
   return (

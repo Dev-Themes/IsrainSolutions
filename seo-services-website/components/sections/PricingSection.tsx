@@ -114,7 +114,7 @@ export const PricingSection: React.FC = () => {
                     Order {pkg.name} →
                   </Link>
                   <p className="text-[11px] text-center text-sky-200/60">
-                    100% money-back refund guarantee
+                    Live spreadsheet URL reporting included
                   </p>
                 </div>
               </div>

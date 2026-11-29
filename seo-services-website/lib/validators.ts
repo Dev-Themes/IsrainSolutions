@@ -13,3 +13,13 @@ export const briefFormSchema = z.object({
 });
 
 export type BriefFormInput = z.infer<typeof briefFormSchema>;
+
+export const contactFormSchema = z.object({
+  fullName: z.string().min(2, "Please enter your name."),
+  email: z.string().email("Please provide a valid email address."),
+  subject: z.string().optional(),
+  message: z.string().min(5, "Please enter your message."),
+  honeypot: z.string().optional(),
+});
+
+export type ContactFormInput = z.infer<typeof contactFormSchema>;

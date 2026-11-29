@@ -23,10 +23,10 @@ type BriefFormData = z.infer<typeof briefSchema>;
 const serviceOptions = [
   "Niche Guest Posts",
   "Curated Niche Edits",
-  "Tiered SEO Packages",
-  "Casino / iGaming Posts",
-  "PBN Authority Links",
-  "Press Release Syndication",
+  "Off-Page SEO Packages",
+  "Press Release Distribution",
+  "SEO Content Writing",
+  "General Guest Posts",
 ];
 
 const budgetOptions = [
@@ -36,8 +36,12 @@ const budgetOptions = [
   "$5,000+",
 ];
 
-export const BriefForm: React.FC = () => {
-  const [selectedService, setSelectedService] = useState<string>("Niche Guest Posts");
+interface BriefFormProps {
+  defaultService?: string;
+}
+
+export const BriefForm: React.FC<BriefFormProps> = ({ defaultService = "Niche Guest Posts" }) => {
+  const [selectedService, setSelectedService] = useState<string>(defaultService);
   const [selectedBudget, setSelectedBudget] = useState<string>("$500 - $1,500");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
@@ -56,7 +60,7 @@ export const BriefForm: React.FC = () => {
       email: "",
       phoneOrTelegram: "",
       website: "",
-      service: "Niche Guest Posts",
+      service: defaultService,
       budget: "$500 - $1,500",
       targetKeywords: "",
       honeypot: "",

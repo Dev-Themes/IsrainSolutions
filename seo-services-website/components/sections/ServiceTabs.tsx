@@ -2,10 +2,24 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { servicesData } from "@/content/services";
-import { ArrowRight, Check, MessageSquare } from "lucide-react";
+import { servicesData, ServiceItem } from "@/content/services";
+import { ArrowRight, MessageSquare, Globe, Newspaper, Layers, Sparkles, Trophy, ShieldCheck, Award, Megaphone, PenTool } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+
+const iconMap: Record<string, React.ElementType> = {
+  "niche-guest-posts": Globe,
+  "general-guest-posts": Newspaper,
+  "niche-edits": Layers,
+  "casino-igaming-guest-posts": Sparkles,
+  "off-page-seo-packages": Trophy,
+  "niche-blog-comments": MessageSquare,
+  "pbn-links": ShieldCheck,
+  "wikipedia-links": Award,
+  "press-releases": Megaphone,
+  "seo-content-writing": PenTool,
+};
 
 export const ServiceTabs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"guest-posts" | "links" | "content-pr">("guest-posts");
@@ -31,27 +45,33 @@ export const ServiceTabs: React.FC = () => {
   const filteredServices = servicesData.filter((s) => s.tab === activeTab);
 
   return (
-    <section className="bg-gradient-to-b from-[#020817] via-[#041238] to-[#020817] py-20 lg:py-28 border-b border-sky-500/20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-sky-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-            <span>Link building services</span>
+    <section className="bg-gradient-to-b from-[#00081d] via-[#020b24] to-[#010615] py-20 lg:py-24 border-b border-sky-500/20">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header: Left Eyebrow & Title, Right Subtitle */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
+          <div className="lg:col-span-7 space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1FA9E0]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1FA9E0]" />
+              <span>LINK BUILDING SERVICES</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+              A link building service for every starting point.
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-            Every backlink building service we offer.
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Niche and general guest posts, niche edits, off-page SEO packages, blog comments, PBN and Wikipedia citations, plus press releases and SEO content writing. Each service is priced per order; monthly contracts are not required.
-          </p>
+
+          <div className="lg:col-span-5">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Pick the kind of placement that suits your campaign. Each order is reviewed for topic fit before it moves ahead.
+            </p>
+          </div>
         </div>
 
-        {/* Tab Controls (ARIA Accessible) */}
+        {/* Tab Controls */}
         <div
           role="tablist"
           aria-label="Service Categories"
-          className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 sm:pb-0 gap-2 mb-10 no-scrollbar"
+          className="flex items-center justify-start overflow-x-auto pb-4 sm:pb-0 gap-2.5 mb-8 no-scrollbar"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -64,17 +84,17 @@ export const ServiceTabs: React.FC = () => {
                 aria-controls={`panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-2",
+                  "px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer",
                   isActive
-                    ? "bg-gradient-to-r from-[#1FA9E0] to-[#38bdf8] text-slate-950 font-black shadow-[0_0_20px_rgba(56,189,248,0.4)]"
-                    : "bg-[#06183d]/70 text-slate-200 border border-sky-500/30 hover:border-sky-400 hover:bg-[#092255]"
+                    ? "bg-[#0c234b] text-white border border-[#1FA9E0] shadow-[0_0_20px_rgba(31,169,224,0.25)]"
+                    : "bg-[#040f29]/80 text-slate-400 border border-sky-500/20 hover:text-white hover:border-sky-500/40"
                 )}
               >
                 <span>{tab.label}</span>
                 <span
                   className={cn(
                     "text-[10px] px-1.5 py-0.2 rounded-full",
-                    isActive ? "bg-slate-950/20 text-slate-950 font-black" : "bg-sky-500/20 text-sky-200"
+                    isActive ? "bg-[#1FA9E0] text-slate-950 font-bold" : "bg-white/10 text-slate-300"
                   )}
                 >
                   {tab.count}
@@ -84,129 +104,96 @@ export const ServiceTabs: React.FC = () => {
           })}
         </div>
 
-        {/* Tab Panel */}
+        {/* 2x2 Interactive Services Grid */}
         <div
           role="tabpanel"
           id={`panel-${activeTab}`}
           aria-labelledby={`tab-${activeTab}`}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
         >
-          {filteredServices.map((service) => (
-            <div
-              key={service.id}
-              className="rounded-xl bg-[#06163b]/85 border border-sky-400/35 hover:border-sky-300 hover:shadow-[0_0_25px_rgba(56,189,248,0.22)] backdrop-blur-sm transition-all p-6 flex flex-col justify-between shadow-lg group"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-sky-300 uppercase tracking-wider">
-                    {service.metrics.da} {service.metrics.dr ? `/ ${service.metrics.dr}` : ""}
-                  </span>
-                  <span className="text-xs font-bold text-sky-300 bg-sky-950/80 px-2.5 py-0.5 rounded-full border border-sky-400/40">
-                    From ${service.startingPrice}
-                  </span>
+          {filteredServices.map((service, idx) => {
+            const Icon = iconMap[service.id] || Globe;
+            const numberLabel = String(idx + 1).padStart(2, "0");
+
+            return (
+              <div
+                key={service.id}
+                className="group relative rounded-2xl bg-[#040f29]/90 border border-sky-500/20 hover:border-sky-400/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(31,169,224,0.12)]"
+              >
+                <div className="space-y-4">
+                  {/* Top: Icon + Number Tag */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 text-[#1FA9E0] flex items-center justify-center group-hover:scale-105 group-hover:bg-[#1FA9E0] group-hover:text-slate-950 transition-all duration-300">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-mono font-semibold text-slate-500">
+                      {numberLabel}
+                    </span>
+                  </div>
+
+                  {/* Title & Tagline */}
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors">
+                      {service.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                      {service.tagline}
+                    </p>
+                  </div>
+
+                  {/* Price */}
+                  <div className="pt-2">
+                    <span className="text-base sm:text-lg font-bold text-white font-mono">
+                      From ${service.startingPrice}
+                    </span>
+                  </div>
                 </div>
 
-                <div>
-                  <h3 className="text-base font-bold text-white group-hover:text-sky-300 transition-colors">
-                    {service.name}
-                  </h3>
-                  <p className="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">
-                    {service.tagline}
-                  </p>
+                {/* Minimal Pill Action Button */}
+                <div className="pt-6">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="w-full py-2.5 px-4 rounded-full border border-sky-500/30 hover:border-[#1FA9E0] text-sky-200 hover:text-slate-950 hover:bg-[#1FA9E0] text-xs font-semibold tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm group-hover:border-sky-400"
+                  >
+                    <span>View service details</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
-
-                <ul className="space-y-1.5 pt-2 border-t border-sky-500/15">
-                  {service.features.slice(0, 3).map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[11px] text-slate-200">
-                      <Check className="w-3.5 h-3.5 text-sky-400 flex-shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-
-              <div className="pt-6 mt-6 border-t border-sky-500/20 flex items-center justify-between">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="text-xs font-bold text-white group-hover:text-sky-300 uppercase tracking-wider flex items-center gap-1 hover:underline"
-                >
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href={`/order?service=${service.slug}`}
-                  className="text-[11px] font-semibold text-sky-300 hover:text-white"
-                >
-                  Order →
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Bespoke Link Advisory Station */}
-        <div className="mt-14 rounded-2xl bg-gradient-to-br from-[#06183d]/95 via-[#082052]/90 to-[#041235]/95 border border-sky-400/40 p-6 sm:p-9 shadow-[0_20px_50px_rgba(2,8,23,0.9),0_0_30px_rgba(56,189,248,0.12)] backdrop-blur-md">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Editorial Guidance */}
-            <div className="lg:col-span-7 space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-400/40 text-[11px] font-mono uppercase tracking-wider text-sky-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_8px_#38bdf8]" />
-                <span>Custom Link Profile Advisory</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Not sure which backlink tier your page needs?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Send your target page URL and primary keyword. Abdul Qadir and our manual outreach team analyze your current anchor text distribution, competitor link velocity, and topical relevance. We will tell you exactly which package fits—or give you honest advice if the page needs on-page work first.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-200">
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                  <span>Anchor ratio audit</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                  <span>Topical niche match</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                  <span>Zero-sales pressure</span>
-                </div>
-              </div>
-            </div>
+        {/* Minimal Bottom Consultation Bar */}
+        <div className="mt-8 rounded-2xl bg-[#040f29] border border-sky-500/25 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+            <span className="text-[#1FA9E0] text-base font-bold">✦</span>
+            <span>
+              <strong>Not sure which placement is right?</strong> Share your URL and target topic; we&apos;ll help you find a suitable starting point.
+            </span>
+          </div>
 
-            {/* Right: Bespoke Action Panel */}
-            <div className="lg:col-span-5 flex flex-col gap-3.5 p-5 rounded-xl bg-[#030e26]/85 border border-sky-400/30 text-left">
-              <div className="flex items-center justify-between pb-3 border-b border-sky-500/20 text-xs">
-                <span className="font-mono text-sky-300/80">Direct Response SLA:</span>
-                <span className="text-white font-semibold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Within 24 business hours
-                </span>
-              </div>
-              <p className="text-xs text-slate-300">
-                Discuss your target URL directly with Abdul Qadir on WhatsApp, or send a brief online without creating an account.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <a
-                  href={siteConfig.contact.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 px-4 rounded-lg bg-gradient-to-r from-[#1FA9E0] to-[#38bdf8] hover:from-[#34bbf0] hover:to-[#7dd3fc] text-slate-950 font-black text-xs uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(56,189,248,0.35)] flex items-center justify-center gap-2"
-                >
-                  <span>Chat on WhatsApp</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-                <Link
-                  href="/order"
-                  className="py-3 px-4 rounded-lg border border-sky-400/50 hover:border-sky-300 hover:bg-sky-500/15 text-sky-200 hover:text-white font-bold text-xs uppercase tracking-wider text-center transition-all"
-                >
-                  Send Brief →
-                </Link>
-              </div>
-            </div>
+          <div className="flex items-center gap-2.5 flex-shrink-0 w-full sm:w-auto">
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-sky-400/40 hover:border-sky-300 bg-[#071940] hover:bg-[#0c2864] text-white text-xs font-semibold transition-all text-center flex items-center justify-center gap-1.5"
+            >
+              <span>Discuss your brief</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#1FA9E0]" />
+            </Link>
+
+            <a
+              href={siteConfig.contact.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Direct WhatsApp Chat"
+              className="w-10 h-10 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-slate-950 border border-[#25D366]/40 flex items-center justify-center transition-all flex-shrink-0"
+            >
+              <MessageSquare className="w-4 h-4 fill-current" />
+            </a>
           </div>
         </div>
+
       </div>
     </section>
   );
