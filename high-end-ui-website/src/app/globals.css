@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #05070d;
+  --bg-surface: #0b0f1a;
+  --bg-card: rgba(13, 18, 30, 0.72);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #6366f1;
+  --accent-violet: #a855f7;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+@layer base {
+  html {
+    background-color: #05070d;
+    color: #f8fafc;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 238, 0.55) #05070d;
+  }
+
+  body {
+    background-color: #05070d;
+    color: #f8fafc;
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: #f8fafc;
+  }
+}
+
+/* Custom utility classes for 3D card perspective and smooth glassmorphism */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Theme-matched Obsidian & Cyan-Indigo Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070d;
+  border-left: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.55) 0%,
+    rgba(99, 102, 241, 0.58) 55%,
+    rgba(168, 85, 247, 0.55) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid #05070d;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.9) 0%,
+    rgba(99, 102, 241, 0.9) 55%,
+    rgba(168, 85, 247, 0.85) 100%
+  );
+}
+
+::-webkit-scrollbar-corner {
+  background: #05070d;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes pdfFloatUp {
+  0% {
+    transform: translate3d(0px, 60px, 0) rotate(var(--rot-start))
+      scale(var(--shard-scale));
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift-x), -120vh, 0)
+      rotate(var(--rot-end)) scale(var(--shard-scale));
+    opacity: 0;
+  }
+}
+
+.pdf-shard-float {
+  animation-name: pdfFloatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-shard-float {
+    animation: none !important;
+    opacity: 0.08 !important;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
